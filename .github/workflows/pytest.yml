@@ -20,6 +20,12 @@ jobs:
         with:
           python-version: "3.14"
 
+      - name: Set up Java
+        uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: "21"
+
       - name: Install dependencies
         run: |
           python -m pip install --upgrade pip
@@ -33,7 +39,30 @@ jobs:
         run: |
           pytest --alluredir=reports/allure-results --clean-alluredir
 
-      - name: Upload Allure results
+      - name: Install Allure CLI
+        run: |
+          wget -qO /tmp/allure.tgz https://github.com/allure-framework/allure2/releases/download/2.34.1/allure-2.34.1.tgz
+          sudo tar -xzf /tmp/allure.tgz -C /opt
+          echo "/opt/allure-2.34.1/bin" >> "$GITHUB_PATH"
+
+      - name: Generate Allure HTML Report
+        if: always()
+        run: |
+          if [ -d reports/allure-results ] && [ "$(find reports/allure-results -type f | wc -l)" -gt 0 ]; then
+            allure generate reports/allure-results --clean -o reports/allure-report
+          else
+            echo "No Allure results found"
+          fi
+
+      - name: Upload Allure HTML Report
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: allure-html-report
+          path: reports/allure-report/
+          if-no-files-found: ignore
+
+      - name: Upload Allure Raw Results
         if: always()
         uses: actions/upload-artifact@v4
         with:
