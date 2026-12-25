@@ -42,10 +42,10 @@ def test_login(login_page,username,password,expected):
         expect(login_page.page.locator("[data-test='error']")
         ).to_be_visible()
 
-# def test_screenshot_demo(login_page):
+def test_screenshot_demo(login_page):
 
-#     # Open website
-#     login_page.open()
+    # Open website
+    login_page.open()
 
-#     # Intentionally fail the test
-#     assert False, "Testing screenshot capture"
+    # Intentionally fail the test
+    assert False, "Testing screenshot capture"

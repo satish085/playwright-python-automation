@@ -31,3 +31,4 @@ def pytest_runtest_makereport(item, call):
                 attachment_type=allure.attachment_type.PNG
             )
 # command to run all test cases : pytest -v --alluredir=reports/allure-results --clean-alluredir
+#                                  allure serve reports/allure-results
