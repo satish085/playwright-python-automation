@@ -37,5 +37,7 @@ def pytest_runtest_makereport(item, call):
                 name="Failure Screenshot",
                 attachment_type=allure.attachment_type.PNG
             )
-# command to run all test cases : pytest -v --alluredir=reports/allure-results --clean-alluredir
-#                                  allure serve reports/allure-results
+# command to run all test cases :
+# allure generate reports/allure-results --clean -o reports/allure-report
+# cd reports/allure-report
+# python3 -m http.server 8000
