@@ -24,6 +24,13 @@ def pytest_runtest_makereport(item, call):
         if page:
             screenshot = page.screenshot( full_page=True )
 
+             # Save screenshot in screenshots folder
+            import os
+            os.makedirs("screenshots", exist_ok=True)
+            screenshot_path = f"screenshots/{item.name}.png"
+            with open(screenshot_path, "wb") as file:
+                file.write(screenshot)
+
             # Attach screenshot to Allure report
             allure.attach(
                 screenshot,
