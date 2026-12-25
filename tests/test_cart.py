@@ -52,3 +52,18 @@ def test_cart_item_count(login_page):
 
     # Verify cart count
     expect(inventory_page.cart_badge).to_have_text("1")
+
+def test_add_multiple_products_to_cart(login_page):
+
+    # Login
+    login_page.open()
+    login_page.login("standard_user", "secret_sauce")
+
+    # Add multiple products
+    inventory_page = InventoryPage(login_page.page)
+    inventory_page.add_product_to_cart()
+    inventory_page.add_second_product_to_cart()
+    inventory_page.add_third_product_to_cart()
+
+    # Verify cart count
+    expect(inventory_page.cart_badge).to_have_text("3")

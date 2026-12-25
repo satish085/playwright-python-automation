@@ -1,5 +1,5 @@
-from playwright.sync_api import Page
 
+from playwright.sync_api import Page
 
 class CheckoutPage:
 
@@ -14,6 +14,10 @@ class CheckoutPage:
         self.continue_button = page.get_by_role("button", name="Continue")
         self.finish_button = page.get_by_role("button", name="Finish")
         self.confirmation_message = page.locator(".complete-header")
+
+        # Error and order overview
+        self.error_message = page.locator("[data-test='error']")
+        self.overview_items = page.locator(".cart_item")
 
     # Click checkout button
     def start_checkout(self):
@@ -32,3 +36,11 @@ class CheckoutPage:
     # Finish the order
     def finish_order(self):
         self.finish_button.click()
+
+    # Get checkout error message
+    def get_error_message(self):
+        return self.error_message.inner_text()
+
+    # Get number of products in order overview
+    def get_overview_item_count(self):
+        return self.overview_items.count()

@@ -22,12 +22,13 @@ from playwright.sync_api import expect
 @allure.title("Verify login with valid and invalid credentials")
 @allure.description("Verify that users can log in successfully with valid credentials and see an error with invalid credentials.")
 
-@pytest.mark.parametrize("username,password,expected",[
+@pytest.mark.parametrize("username,password,expected", [
     ("standard_user", "secret_sauce", "success"),
     ("invalid_user", "wrong_password", "error"),
-    ("", "", "error")
+    ("", "", "error"),
+    ("locked_out_user", "secret_sauce", "error"),
+    ("standard_user", "wrong_password", "error")
 ])
-
 def test_login(login_page,username,password,expected):
 
     login_page.open()
