@@ -69,3 +69,4 @@ pytest --alluredir=reports/allure-results --clean-alluredir
 allure serve reports/allure-results
 ```
 # CI/CD workflow test
+Jenkins CI integration configured with GitHub webhook.
