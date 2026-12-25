@@ -16,4 +16,4 @@ class CartPage:
 
        #remove product from cart
     def remove_product(self):
-          self.remove_button.click()
+          self.remove_button.first.click()
