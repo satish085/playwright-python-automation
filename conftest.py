@@ -37,7 +37,34 @@ def pytest_runtest_makereport(item, call):
                 name="Failure Screenshot",
                 attachment_type=allure.attachment_type.PNG
             )
-# command to run all test cases :
+
+
+
+
+
+
+
+
+
+
+
+
+
+# command to run all test cases and view html report on local:
 # allure generate reports/allure-results --clean -o reports/allure-report
 # cd reports/allure-report
 # python3 -m http.server 8000
+
+#To view html report from jenkins
+#download, extract 
+#python3 -m http.server 8000
+#http://localhost:8000 
+
+
+#To run jenkins 
+# sudo systemctl status jenkins
+
+#To automate build when code is pushed 
+#Your GitHub webhook depends on the ngrok tunnel being active.
+# ngrok http 8080
+
