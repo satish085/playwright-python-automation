@@ -62,6 +62,7 @@ def pytest_runtest_makereport(item, call):
 
 
 #To run jenkins 
+# sudo systemctl start jenkins
 # sudo systemctl status jenkins
 
 #To automate build when code is pushed 
